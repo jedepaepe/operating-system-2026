@@ -1,4 +1,4 @@
-# vérifie que le site par défaut d'apache est bien installé et accessible à partir du navigateur web du PC hôte de la VM
+﻿# vérifie que le site par défaut d'apache est bien installé et accessible à partir du navigateur web du PC hôte de la VM
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $cote = 0
