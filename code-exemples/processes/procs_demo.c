@@ -5,6 +5,12 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+/*
+ * This program demonstrates the use of processes in C. It creates three processes that print lowercase letters, integers, and uppercase letters respectively.
+ * Each process runs indefinitely until it is terminated after 10 seconds.
+ */
+
+/* Function to print lowercase letters from 'a' to 'z' in a loop */
 static void run_lowercase(void)
 {
     while (1)
@@ -17,6 +23,7 @@ static void run_lowercase(void)
     }
 }
 
+/* Function to print integers starting from 0 in a loop */
 static void run_integers(void)
 {
     unsigned long long i = 0;
@@ -27,6 +34,7 @@ static void run_integers(void)
     }
 }
 
+/* Function to print uppercase letters from 'A' to 'Z' in a loop */
 static void run_uppercase(void)
 {
     while (1)
@@ -39,14 +47,18 @@ static void run_uppercase(void)
     }
 }
 
+/* Main function to create processes and manage their execution */
 int main(void)
 {
+    /* Array to hold the process IDs of the child processes */
     pid_t pids[3] = {-1, -1, -1};
     void (*tasks[3])(void) = {run_lowercase, run_integers, run_uppercase};
 
+    /* Create child processes */
     for (int idx = 0; idx < 3; idx++)
     {
         pid_t pid = fork();
+        /* Check for fork errors and handle them by terminating any already created child processes */
         if (pid < 0)
         {
             perror("fork");
@@ -60,10 +72,11 @@ int main(void)
             }
             return EXIT_FAILURE;
         }
+        /* If we are in the child process, execute the corresponding task */
         if (pid == 0)
         {
             tasks[idx]();
-            _exit(EXIT_SUCCESS);
+            _exit(EXIT_SUCCESS); // Exit child process after task completion
         }
         pids[idx] = pid;
     }
