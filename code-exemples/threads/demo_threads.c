@@ -90,6 +90,6 @@ int main(void)
     pthread_join(t_int, NULL);
     pthread_join(t_upper, NULL);
 
-    printf("\nThreads arretes apres 5 secondes.\n");
+    printf("\nThreads arretes apres 10 secondes.\n");
     return EXIT_SUCCESS;
 }
