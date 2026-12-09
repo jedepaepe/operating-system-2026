@@ -68,7 +68,7 @@ int main(void)
         pids[idx] = pid;
     }
 
-    sleep(5);
+    sleep(10);
 
     for (int idx = 0; idx < 3; idx++)
     {
@@ -79,6 +79,6 @@ int main(void)
         waitpid(pids[idx], NULL, 0);
     }
 
-    printf("\nProcessus enfants arretes apres 5 secondes.\n");
+    printf("\nProcessus enfants arretes apres 10 secondes.\n");
     return EXIT_SUCCESS;
 }
