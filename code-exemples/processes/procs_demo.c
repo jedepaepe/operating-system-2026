@@ -8,6 +8,10 @@
 /*
  * This program demonstrates the use of processes in C. It creates three processes that print lowercase letters, integers, and uppercase letters respectively.
  * Each process runs indefinitely until it is terminated after 10 seconds.
+ *
+ * ATTENTION : ce programme ne fonctionne pas correctement avec plus que 1 vCPU
+ * à cause de contention sur le sdtout.
+ * Si la VM a plusieurs vCPU, Il est recommandé de le lancer avec la commande : taskset -c 0 ./procs_demo
  */
 
 /* Function to print lowercase letters from 'a' to 'z' in a loop */
